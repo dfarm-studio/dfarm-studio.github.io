@@ -1,6 +1,6 @@
 # Site da d.Farm
 
-Publicado em https://dfarm-studio.github.io (GitHub Pages, publica sozinho a cada envio).
+Publicado em https://dfarm-studio.github.io (GitHub Pages, publica sozinho a cada envio). Pasta: ~/Library/Application Support/Fazenda de Agentes/site-dfarm (fora de Documentos, onde o launchd não tem permissão).
 
 - `gerar_site.py` gera `index.html` (PT), `en/index.html` (EN) e `amostras/index.html`. Edite os textos e serviços lá.
 - `assets/style.css` é o visual.

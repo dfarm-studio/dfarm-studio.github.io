@@ -151,47 +151,58 @@ def amostras():
     return [i for i in itens if i.get("publica", True)]
 
 
-GRUPOS = {
-    "pt": [("Construir", "Para quem precisa estar no ar ou vender online.", [0, 1, 6, 2]),
-           ("Automatizar", "Para quem perde horas com tarefa repetida.", [3, 4, 5, 11]),
-           ("Comunicar", "Para quem precisa ser entendido e encontrado.", [7, 8, 9, 10])],
-    "en": [("Build", "For teams that need to be online or sell online.", [0, 1, 6, 2]),
-           ("Automate", "For teams losing hours to repetitive work.", [3, 4, 5, 11]),
-           ("Communicate", "For teams that need to be understood and found.", [7, 8, 9, 10])],
+EXTRA = {
+    "pt": dict(h1="Sites, automações e IA para a sua empresa, prontos em dias.",
+               lead=("A d.Farm é um estúdio digital que trabalha com IA de ponta (Claude e Codex). Fazemos sites, "
+                     "chatbots, automações, painéis de dados e conteúdo, e você vê uma amostra grátis antes de pagar."),
+               trust=["<b>Amostra grátis</b> em até 1 dia útil", "<b>Preço fechado</b> antes de começar",
+                      "<b>Pix ou USDC</b>, em português, inglês e espanhol"],
+               show_h="O tipo de coisa que entregamos", show_sub="Dois projetos de demonstração, feitos do jeito que fazemos para clientes.",
+               cap1="<b>Painel de vendas</b> com faturamento, pedidos e mais vendidos, atualizado sozinho a partir da planilha ou da loja.",
+               cap2="<b>Atendimento automático</b> no WhatsApp ou no site, respondendo dúvidas e fechando o pedido.",
+               demo="Empresa fictícia, só para demonstração.", nav_cta="Pedir amostra",
+               fim_h="Quer ver uma amostra do seu projeto?", fim_sub="Mande o link do seu site e o que você precisa. Respondemos em até 1 dia útil com uma amostra pronta, sem compromisso."),
+    "en": dict(h1="Websites, automations and AI for your business, done in days.",
+               lead=("d.Farm is a digital studio working with frontier AI (Claude and Codex). We build websites, chatbots, "
+                     "automations, data dashboards and content, and you see a free sample before you pay."),
+               trust=["<b>Free sample</b> within 1 business day", "<b>Fixed price</b> before we start",
+                      "<b>USDC or Pix</b>, in English, Portuguese and Spanish"],
+               show_h="The kind of work we deliver", show_sub="Two demo projects, built the way we build for clients.",
+               cap1="<b>Sales dashboard</b> with revenue, orders and best sellers, updated automatically from your sheet or store.",
+               cap2="<b>Automated support</b> on WhatsApp or your site, answering questions and closing the order.",
+               demo="Fictional company, for demonstration only.", nav_cta="Get a sample",
+               fim_h="Want to see a sample of your project?", fim_sub="Send your website and what you need. We reply within 1 business day with a ready sample, no strings attached."),
 }
 FONTES = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
           '<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet">')
-
-
-def lavoura():
-    """Sulcos em perspectiva que convergem para o horizonte (desenhados uma vez ao abrir a página)."""
-    linhas, n = [], 22
-    for k in range(n + 1):
-        x0 = 600 + (k - n / 2) * 14
-        x1 = 600 + (k - n / 2) * 150
-        cor = "#2b7a4b" if k % 2 else "#164a2d"
-        linhas.append(f'<line class="row" x1="{x0:.0f}" y1="0" x2="{x1:.0f}" y2="340" stroke="{cor}" stroke-width="{3 if k % 2 else 5}" '
-                      f'style="animation-delay:{abs(k - n / 2) * 40:.0f}ms"/>')
-    return ('<svg class="fieldart" viewBox="0 0 1200 340" preserveAspectRatio="none" aria-hidden="true">'
-            '<rect width="1200" height="340" fill="#1f5c3a"/>' + "".join(linhas) + "</svg>")
+GRUPOS = {
+    "pt": [("Construir", "Para estar no ar e vender online.", [0, 1, 6, 2]),
+           ("Automatizar", "Para parar de perder horas com tarefa repetida.", [3, 4, 5, 11]),
+           ("Comunicar", "Para ser entendido e encontrado.", [7, 8, 9, 10])],
+    "en": [("Build", "To be online and sell online.", [0, 1, 6, 2]),
+           ("Automate", "To stop losing hours to repetitive work.", [3, 4, 5, 11]),
+           ("Communicate", "To be understood and found.", [7, 8, 9, 10])],
+}
 
 
 def pagina(lg):
-    t, e = TXT[lg], html.escape
+    t, x, e = TXT[lg], EXTRA[lg], html.escape
     pre = "" if lg == "pt" else "../"
     i = 0 if lg == "pt" else 1
-    beds = ""
+    grupos = ""
     for nome, porque, idx in GRUPOS[lg]:
-        sementes = "".join(f'<div class="seed"><b>{e(SERVICOS[x][i])}</b><span>{e(SERVICOS[x][2 + i])}</span>'
-                           f'<em>{e(SERVICOS[x][4 + i])}</em></div>' for x in idx)
-        beds += f'<div class="bed"><h3>{e(nome)}</h3><p class="why">{e(porque)}</p>{sementes}</div>'
+        itens = "".join(f'<div class="item"><b>{e(SERVICOS[k][i])}</b><span>{e(SERVICOS[k][2 + i])}</span>'
+                        f'<em>{e(SERVICOS[k][4 + i])}</em></div>' for k in idx)
+        grupos += f'<div class="group"><h3>{e(nome)}</h3><p class="why">{e(porque)}</p>{itens}</div>'
     ag = SERVICOS[12]
-    stops = "".join(f'<div class="stop"><i></i><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in t["steps"])
+    passos = "".join(f'<div class="step"><small>{n}</small><h3>{e(a)}</h3><p>{e(b)}</p></div>'
+                     for n, (a, b) in enumerate(t["steps"], 1))
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in t["faq"])
     recentes = amostras()[-6:][::-1]
-    smp = (('<ul class="harvest">' + "".join(
-        f'<li><a href="{pre}amostras/{e(a["slug"])}/">{e(a["titulo"])}</a><small>{e(a["servico"])}</small></li>'
-        for a in recentes) + "</ul>") if recentes else f'<p class="empty">{e(t["smp_vazio"])}</p>')
+    colhido = (f'<section id="amostras" class="band"><div class="wrap"><h2>{e(t["smp_h"])}</h2><p class="sub">{e(t["smp_sub"])}</p>'
+               '<ul class="harvest">' + "".join(f'<li><a href="{pre}amostras/{e(a["slug"])}/">{e(a["titulo"])}</a>'
+                                                f'<small>{e(a["servico"])}</small></li>' for a in recentes)
+               + "</ul></div></section>") if recentes else ""
     mail = f"mailto:{EMAIL}?subject={t['mail_subject'].replace(' ', '%20')}"
     pmail = f"mailto:{EMAIL}?subject={'Parceria' if lg == 'pt' else 'Partnership'}"
     n = t["nav"]
@@ -199,24 +210,34 @@ def pagina(lg):
 <html lang="{t['lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(t['title'])}</title><meta name="description" content="{e(t['desc'])}">
 <meta property="og:title" content="{e(t['title'])}"><meta property="og:description" content="{e(t['desc'])}">
-<link rel="icon" href="data:image/svg+xml,{LOGO.replace('"', "'").replace('#', '%23')}">{FONTES}
+<meta property="og:image" content="https://dfarm-studio.github.io/assets/capa.jpg">
+<link rel="icon" type="image/png" href="{pre}assets/logo.png">{FONTES}
 <link rel="stylesheet" href="{pre}assets/style.css"></head><body>
-<header class="top"><div class="wrap"><a class="brand" href="{pre or './'}">{LOGO}d.Farm</a>
-<nav><a href="#como">{n[0]}</a><a href="#servicos">{n[1]}</a><a href="#parceiros">{n[3]}</a><a href="#faq">{n[4]}</a>
-<a class="lang" href="{t['other']}" hreflang="{'en' if lg == 'pt' else 'pt-BR'}">{t['other_label']}</a></nav></div></header>
-<main><div class="landscape"><div class="wrap"><h1>{e(t['h1'])}</h1><p class="lead">{e(t['lead'])}</p>
-<div class="actions"><a class="cta" href="{mail}">{e(t['cta'])}</a><a class="cta quiet" href="#servicos">{e(t['cta2'])}</a></div></div>
-{lavoura()}</div>
-<section id="como" class="band green"><div class="wrap"><h2>{e(t['how_h'])}</h2><p class="sub">{e(t['how_sub'])}</p>
-<div class="path">{stops}</div></div></section>
-<section id="servicos" class="band"><div class="wrap"><h2>{e(t['svc_h'])}</h2><p class="sub">{e(t['svc_sub'])}</p>
-<div class="beds">{beds}</div>
-<div class="agency"><p><b>{e(ag[i])}.</b> {e(ag[2 + i])}</p><a href="#parceiros">{e(t['par_cta'])}</a></div></div></section>
-{f'<section id="amostras" class="band" style="padding-top:0"><div class="wrap"><h2>{e(t["smp_h"])}</h2><p class="sub">{e(t["smp_sub"])}</p>{smp}</div></section>' if recentes else ''}
-<section id="parceiros" class="band green"><div class="wrap partner"><div><h2>{e(t['par_h'])}</h2><p class="big">{t['par_big']}</p>
-<a class="cta" href="{pmail}">{e(t['par_cta'])}</a></div><ul class="terms">{''.join(f'<li>{x}</li>' for x in t['par_items'])}</ul></div></section>
+<header class="top"><div class="wrap"><a class="brand" href="{pre or './'}"><img src="{pre}assets/logo.png" alt="">d.Farm</a>
+<nav><a href="#servicos">{n[1]}</a><a href="#como">{n[0]}</a><a href="#parceiros">{n[3]}</a><a href="#faq">{n[4]}</a>
+<a class="lang" href="{t['other']}" hreflang="{'en' if lg == 'pt' else 'pt-BR'}">{t['other_label']}</a>
+<a class="pill" href="{mail}">{e(x['nav_cta'])}</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap"><div><h1>{e(x['h1'])}</h1><p class="lead">{e(x['lead'])}</p>
+<div class="btns"><a class="btn main" href="{mail}">{e(t['cta'])}</a><a class="btn line" href="#servicos">{e(t['cta2'])}</a></div>
+<div class="trust">{''.join(f'<span>{y}</span>' for y in x['trust'])}</div></div>
+<div class="shot"><img src="{pre}assets/capa.jpg" alt="" width="1600" height="1000"></div></div></section>
+<section class="band"><div class="wrap"><h2>{e(x['show_h'])}</h2><p class="sub">{e(x['show_sub'])}</p>
+<div class="show"><div class="laptop"><img src="{pre}assets/demo-painel.png" alt="{e(x['cap1'].split('</b>')[0].replace('<b>', ''))}" loading="lazy"></div>
+<div class="phone"><img src="{pre}assets/demo-chat.png" alt="{e(x['cap2'].split('</b>')[0].replace('<b>', ''))}" loading="lazy"></div></div>
+<div class="caps"><p>{x['cap1']} <small>{e(x['demo'])}</small></p><p>{x['cap2']}</p></div></div></section>
+<section id="servicos" class="band mint"><div class="wrap"><h2>{e(t['svc_h'])}</h2><p class="sub">{e(t['svc_sub'])}</p>
+<div class="groups">{grupos}</div>
+<div class="wl"><span><b>{e(ag[i])}.</b> {e(ag[2 + i])}</span><a href="#parceiros">{e(t['par_cta'])}</a></div></div></section>
+<section id="como" class="band"><div class="wrap"><h2>{e(t['how_h'])}</h2><p class="sub">{e(t['how_sub'])}</p><div class="steps">{passos}</div></div></section>
+{colhido}
+<section id="parceiros" class="band dark"><div class="wrap partner"><div><h2>{e(t['par_h'])}</h2><p class="big">{t['par_big']}</p>
+<a class="btn main" href="{pmail}">{e(t['par_cta'])}</a></div><ul class="terms">{''.join(f'<li>{y}</li>' for y in t['par_items'])}</ul></div></section>
 <section id="faq" class="band faq"><div class="wrap"><h2>{e(t['faq_h'])}</h2>{faq}</div></section>
-</main><footer><div class="wrap"><span>{e(t['foot'])}</span><span>{e(t['contact'])}: <a href="mailto:{EMAIL}">{EMAIL}</a></span></div></footer>
+<section class="band mint final"><div class="wrap"><h2>{e(x['fim_h'])}</h2><p class="sub">{e(x['fim_sub'])}</p>
+<a class="btn main" href="{mail}">{e(t['cta'])}</a></div></section>
+</main><footer><div class="wrap"><a class="brand" href="{pre or './'}"><img src="{pre}assets/logo.png" alt="">d.Farm</a>
+<span>{e(t['contact'])}: <a href="mailto:{EMAIL}">{EMAIL}</a></span></div></footer>
 </body></html>
 """
 
@@ -228,8 +249,8 @@ def indice_amostras():
              for a in itens) + "</ul>") if itens else '<p class="empty">As primeiras amostras entram aqui assim que um cliente autorizar mostrar. Samples appear here once a client allows it.</p>'
     return f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Amostras d.Farm</title>{FONTES}<link rel="stylesheet" href="../assets/style.css"><meta name="robots" content="noindex"></head><body>
-<header class="top"><div class="wrap"><a class="brand" href="../">{LOGO}d.Farm</a><nav><a href="../#servicos">Serviços</a><a class="lang" href="../en/">EN</a></nav></div></header>
-<main class="page"><div class="wrap"><h2>Colhido recentemente</h2><p class="sub">Trabalhos que os clientes autorizaram mostrar. Work our clients allowed us to show.</p>{lista}</div></main>
+<header class="top"><div class="wrap"><a class="brand" href="../"><img src="../assets/logo.png" alt="">d.Farm</a><nav><a href="../#servicos">Serviços</a><a class="lang" href="../en/">EN</a></nav></div></header>
+<main class="page"><div class="wrap"><h2>Amostras</h2><p class="sub">Trabalhos que os clientes autorizaram mostrar. Work our clients allowed us to show.</p>{lista}</div></main>
 <footer><div class="wrap"><span>© 2026 d.Farm</span><a href="mailto:{EMAIL}">{EMAIL}</a></div></footer></body></html>
 """
 
