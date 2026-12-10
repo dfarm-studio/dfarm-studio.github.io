@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Correção do botão quebrado e seção de cursos — Privilege Idiomas (d.Farm)</title><meta name="robots" content="noindex,nofollow"><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet"><link rel="icon" type="image/png" href="../../assets/logo.png"><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../../"><img src="../../assets/logo.png" alt="">d.Farm</a><nav><a href="../../#servicos">Serviços</a></nav></div></header>
+<main class="page"><div class="wrap"><span class="kind">Amostra grátis de correção e otimização de site/landing page</span>
+<h2 style="margin-top:16px">Correção do botão quebrado e seção de cursos — Privilege Idiomas</h2><p class="sub">O botão &quot;Conheça nossos cursos&quot; da home não leva a lugar nenhum e os números de anos/alunos aparecem zerados. Reescrevemos essa seção com CTA funcional e link para os 3 cursos reais, e mostramos como corrigir os contadores. No trabalho completo, revisamos todos os links, formulários e números da home.</p>
+<div class="doc">
+<h2>Diagnóstico rápido</h2>
+<p>No site <strong>privilegeidiomas.com.br</strong>, o botão principal da home, <em>"Conheça nossos cursos"</em>, está com <code>href="#"</code> — ou seja, não leva o visitante a nenhuma página. Além disso, a seção de números (anos de atuação, alunos, condomínios atendidos) aparece zerada. Esses dois pontos juntos fazem a primeira impressão do site parecer incompleta, o que pode afastar justamente quem está decidindo matricular um filho ou a si mesmo.</p>
+<p>Abaixo, uma proposta de correção dessa seção, pronta para colar, usando apenas os cursos e contatos reais já divulgados no site.</p>
+
+<hr>
+
+<h2>Seção "Nossos Cursos" corrigida (HTML)</h2>
+<section>
+  <h3>O futuro é: bilíngue.</h3>
+  <p>Conheça as formas de aprender inglês com a Privilege Idiomas, do jeito que encaixa na sua rotina.</p>
+  <a>Conheça nossos cursos</a>
+</section>
+
+<section>
+  <h3>Nossos cursos</h3>
+  <ul>
+    <li><strong>Inglês In Company</strong> — aulas levadas até a empresa, com conteúdo adaptado à realidade do negócio e da equipe.</li>
+    <li><strong>Inglês para Condomínios</strong> — turmas dentro do próprio condomínio, sem deslocamento para os moradores.</li>
+    <li><strong>Cursos Online</strong> — aulas ao vivo com professores qualificados e material disponível 24 horas por dia.</li>
+  </ul>
+  <p><a href="https://privilegeidiomas.com.br" rel="nofollow noopener" target="_blank">Fale com a equipe e descubra qual curso combina com você »</a></p>
+</section>
+
+<hr>
+
+<h2>Como corrigir os números zerados</h2>
+<p>A seção de estatísticas (anos de atuação, alunos transformados, condomínios atendidos) está exibindo <strong>0</strong> em todos os campos — provavelmente porque os números não foram preenchidos no painel do site ou a contagem automática (JavaScript) não está carregando os valores corretamente.</p>
+<table>
+  <tr><th>Campo</th><th>Situação atual</th><th>Ação recomendada</th></tr>
+  <tr><td>Anos de atuação</td><td>0</td><td>Inserir valor real (ex.: calculado a partir do ano de fundação)</td></tr>
+  <tr><td>Alunos atendidos</td><td>0</td><td>Inserir número real ou faixa aproximada ("+500 alunos")</td></tr>
+  <tr><td>Condomínios atendidos</td><td>0</td><td>Inserir número real de condomínios parceiros</td></tr>
+</table>
+<p>Exemplo de trecho de código para exibir o valor corretamente, caso o problema seja de script que não está somando o atributo de dados:</p>
+<pre><code>&lt;div class="contador" data-valor="500"&gt;0&lt;/div&gt;
+
+&lt;script&gt;
+document.querySelectorAll('.contador').forEach(function(el) {
+  el.textContent = el.getAttribute('data-valor');
+});
+&lt;/script&gt;</code></pre>
+<p><em>Observação:</em> os números exatos (anos de atuação, quantidade de alunos) precisam ser confirmados pela própria Privilege Idiomas — aqui mostramos apenas a correção técnica, sem inventar valores.</p>
+
+<hr>
+
+<h2>O que entra no trabalho completo</h2>
+<ul>
+  <li>Revisão de <strong>todos</strong> os links e botões da home, cursos e páginas internas (nenhum "#" ou link quebrado).</li>
+  <li>Preenchimento correto dos contadores com os dados reais fornecidos pela escola.</li>
+  <li>Teste completo em celular, tablet e desktop.</li>
+  <li>Checagem dos formulários de contato (envio e confirmação funcionando).</li>
+  <li>Sugestões de melhoria de textos e chamadas (CTAs) para aumentar matrículas.</li>
+</ul>
+</div>
+<p><a class="btn main" href="mailto:d.farm.enterprise1@gmail.com?subject=Correção do botão quebrado e seção de cursos — Privilege Idiomas">Gostou? Responda o e-mail que recebeu e mandamos o orçamento do trabalho completo.</a></p>
+<p class="note">Amostra gratuita feita pela d.Farm a partir de informações públicas do site privilegeidiomas.com.br. Não há vínculo com a empresa; nenhum dado foi publicado no site dela.</p></div></main>
+<footer><div class="wrap"><span>© 2026 d.Farm</span><a href="mailto:d.farm.enterprise1@gmail.com">d.farm.enterprise1@gmail.com</a></div></footer></body></html>

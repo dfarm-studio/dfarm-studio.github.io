@@ -47,5 +47,19 @@
   "servico": "Página de exportação e localização para o inglês",
   "data": "2026-12-10",
   "publica": false
+ },
+ {
+  "slug": "privilege-idiomas",
+  "titulo": "Correção do botão quebrado e seção de cursos — Privilege Idiomas",
+  "servico": "Correção e otimização de site/landing page",
+  "data": "2026-12-10",
+  "publica": false
+ },
+ {
+  "slug": "real-receptivo-holambra",
+  "titulo": "Página \"About Us\" em inglês — Real Receptivo Holambra",
+  "servico": "Tradução/localização para inglês do site",
+  "data": "2026-12-10",
+  "publica": false
  }
 ]
