@@ -61,5 +61,19 @@
   "servico": "Tradução/localização para inglês do site",
   "data": "2026-12-10",
   "publica": false
+ },
+ {
+  "slug": "brazil-canada-chamber-of-commerce-bccc",
+  "titulo": "Página \"News\" funcional — Brazil-Canada Chamber of Commerce",
+  "servico": "Site / Landing Page",
+  "data": "2026-12-10",
+  "publica": false
+ },
+ {
+  "slug": "camara-belgo-luxemburguesa-brasileira-belgalux",
+  "titulo": "Fix for broken Events &amp; News widgets — Belgalux",
+  "servico": "Correção de site / CMS (conteúdo dinâmico quebrado)",
+  "data": "2026-12-10",
+  "publica": false
  }
 ]

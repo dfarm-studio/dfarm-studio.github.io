@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fix for broken Events &amp;amp; News widgets — Belgalux (d.Farm)</title><meta name="robots" content="noindex,nofollow"><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet"><link rel="icon" type="image/png" href="../../assets/logo.png"><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../../"><img src="../../assets/logo.png" alt="">d.Farm</a><nav><a href="../../en/#servicos">Services</a></nav></div></header>
+<main class="page"><div class="wrap"><span class="kind">Free sample of correção de site / cms (conteúdo dinâmico quebrado)</span>
+<h2 style="margin-top:16px">Fix for broken Events &amp;amp; News widgets — Belgalux</h2><p class="sub">Diagnóstico técnico do erro visível no site (placeholders de dataset dinâmico do Wix em vez de conteúdo real) com o código de correção e um modelo de card de fallback pronto para usar. O trabalho completo inclui conectar as duas seções à coleção de dados real e migrar os eventos/notícias já publicados.</p>
+<div class="doc">
+<section>
+<h2>Diagnosis: why "Events" and "News" show broken text</h2>
+<p>On <strong>belgalux.com.br</strong>, the Events section and the News section currently display raw system placeholders instead of real content:</p>
+<blockquote>
+"Seu snippet dinâmico será exibido aqui... Essa mensagem é exibida porque você não forneceu um filtro e um modelo para usar."
+</blockquote>
+<p>This message is the default placeholder of a <strong>Wix Dynamic Dataset</strong> (or equivalent repeater/collection widget) that was added to the page but never connected to an actual <em>Filter</em> and a <em>Template</em>. In practice, the widget exists and is visible to every visitor — Belgian, Luxembourgish and Brazilian partners alike — but it has no data source wired to it yet. This is a configuration gap, not a content problem: the chamber's real agenda and news already exist, they are simply not reaching the front end.</p>
+<p>Business impact: visitors who land on these sections to check upcoming networking events or recent chamber news see an error-looking message, which hurts credibility exactly where the chamber is trying to prove its "30+ events/year" and "88 years of history" track record.</p>
+</section>
+
+<hr>
+
+<section>
+<h2>Fix #1 — Connect the dynamic widget (CMS side)</h2>
+<p>Inside the editor, each dynamic section needs three things defined. Example using the chamber's own structure (one collection for Events, one for News):</p>
+<pre><code>// Pseudo-code / Velo (Wix) equivalent — same logic applies to any CMS repeater
+
+// 1) Dataset / Filter — show only published, future-dated items
+$w('#eventsDataset').setFilter(
+  wixData.filter()
+    .eq('status', 'published')
+    .ge('eventDate', new Date())
+)
+.then(() => $w('#eventsDataset').refresh());
+
+// 2) Template — bind each repeater item to the dataset fields
+$w('#eventsRepeater').onItemReady(($item, itemData) => {
+  $item('#eventTitle').text = itemData.title;
+  $item('#eventDate').text = formatDate(itemData.eventDate);
+  $item('#eventLocation').text = itemData.location;
+});
+
+// 3) Same pattern for News, filtering by publishDate instead of eventDate</code></pre>
+<p>Once the filter + template are set, the placeholder disappears automatically and real cards render — no visual redesign is required, only the data connection.</p>
+</section>
+
+<hr>
+
+<section>
+<h2>Fix #2 — Fallback card design (while content is being migrated)</h2>
+<p>Ready-to-paste structure for a clean card, usable immediately for the first real event/news item and as the template once the dataset is connected:</p>
+
+<h3>Events — example card</h3>
+<div>
+<strong>[Event title]</strong>
+<p><em>[Date] · [City, e.g. São Paulo]</em></p>
+<p>[Two-line description of the networking/matchmaking activity, who it's for, and how to register — pulled from the chamber's own committee calendar.]</p>
+</div>
+
+<h3>News — example card</h3>
+<div>
+<strong>[Headline]</strong>
+<p><em>[Publish date]</em></p>
+<p>[Short summary — 2–3 sentences — of the chamber update, market intelligence note, or partner announcement.]</p>
+</div>
+
+<p>These two templates match the chamber's existing visual language (networking, matchmaking, market intelligence, institutional strengthening) and are ready to be styled with the current site's fonts/colors once pasted in.</p>
+</section>
+
+<hr>
+
+<section>
+<h2>What the full job includes</h2>
+<ul>
+<li>Auditing both dynamic sections (Events and News) and reconnecting filter + template so the placeholder text is replaced site-wide.</li>
+<li>Migrating the chamber's current agenda (its "30+ events/year") and latest news into the collections so cards populate immediately.</li>
+<li>Adding a graceful empty-state message (e.g. "No upcoming events — check back soon") for periods with no scheduled items, so the page never shows a system error again.</li>
+<li>Quick QA pass across the rest of the site for any other unconnected dynamic blocks.</li>
+</ul>
+</section>
+</div>
+<p><a class="btn main" href="mailto:d.farm.enterprise1@gmail.com?subject=Fix for broken Events &amp;amp; News widgets — Belgalux">Like it? Reply to the email you received and we&#x27;ll send a fixed quote for the full job.</a></p>
+<p class="note">Free sample made by d.Farm from public information on https://belgalux.com.br/. We are not affiliated with the company; nothing was published on its website.</p></div></main>
+<footer><div class="wrap"><span>© 2026 d.Farm</span><a href="mailto:d.farm.enterprise1@gmail.com">d.farm.enterprise1@gmail.com</a></div></footer></body></html>
