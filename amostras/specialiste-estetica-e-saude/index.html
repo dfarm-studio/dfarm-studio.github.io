@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agendamento automático 24h via WhatsApp — Spécialiste (d.Farm)</title><meta name="robots" content="noindex,nofollow"><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet"><link rel="icon" type="image/png" href="../../assets/logo.png"><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../../"><img src="../../assets/logo.png" alt="">d.Farm</a><nav><a href="../../#servicos">Serviços</a></nav></div></header>
+<main class="page"><div class="wrap"><span class="kind">Amostra grátis de automação de agendamento (chatbot whatsapp 24h)</span>
+<h2 style="margin-top:16px">Agendamento automático 24h via WhatsApp — Spécialiste</h2><p class="sub">Diagnóstico do gargalo atual (agendamento só por telefone/WhatsApp em horário comercial) e desenho de uma automação de resposta 24h com triagem e pré-agendamento, incluindo trecho de código pronto para a API do WhatsApp. No trabalho completo, entregamos o bot funcionando, integrado à agenda da clínica, com relatórios de leads perdidos recuperados.</p>
+<div class="doc">
+<h2>Diagnóstico: o agendamento da Spécialiste só funciona em horário comercial</h2>
+<p>Hoje, no site da Spécialiste, o caminho para marcar uma avaliação é sempre o mesmo: ligar para <strong>(11) 2532-6661</strong> ou mandar uma mensagem pronta no WhatsApp <strong>(11) 94524-3653</strong> ("Olá, vi seu site e gostaria de mais informações"). Isso funciona bem durante o expediente, mas tem um custo invisível:</p>
+<ul>
+<li>Pacientes que pesquisam estética e saúde costumam navegar <strong>à noite, no fim de semana ou na hora do almoço</strong> — justamente fora do horário comercial.</li>
+<li>Sem resposta imediata, parte desses contatos simplesmente <strong>fecha a aba e procura outra clínica</strong> que responda primeiro.</li>
+<li>A recepção perde tempo respondendo perguntas repetitivas (preço de botox, endereço, convênio) que poderiam ser automáticas, sobrando mais tempo para atender quem já está decidido.</li>
+</ul>
+<blockquote>Em clínicas de estética, é comum 30% a 40% dos contatos via WhatsApp chegarem fora do horário comercial. Sem resposta automática, boa parte desse volume simplesmente evapora.</blockquote>
+
+<h2>Desenho da automação proposta</h2>
+<p>A ideia é manter o WhatsApp atual da Spécialiste como canal principal, mas adicionar uma camada de resposta automática 24h que:</p>
+<ol>
+<li><strong>Responde instantaneamente</strong> fora do horário comercial, confirmando que a mensagem foi recebida e que alguém vai confirmar o horário no próximo dia útil.</li>
+<li><strong>Faz uma triagem rápida</strong>: pergunta se é sobre estética (botox, preenchimento, radiofrequência, microagulhamento, peeling, Profhilo®) ou sobre a área de saúde (gastroenterologia, endoscopia, clínica geral) e direciona para a pessoa certa.</li>
+<li><strong>Coleta nome, procedimento de interesse e melhor horário de contato</strong>, já deixando o pré-agendamento pronto para a recepção confirmar assim que abrir.</li>
+<li><strong>Registra tudo em uma planilha ou CRM simples</strong>, para a clínica nunca perder um lead que chegou de madrugada.</li>
+</ol>
+
+<h3>Fluxo de conversa (exemplo)</h3>
+<table>
+<tr><th>Etapa</th><th>Mensagem automática</th></tr>
+<tr><td>1. Boas-vindas fora do horário</td><td>"Olá! Você está em contato com a Spécialiste Estética e Saúde. Nosso atendimento humano funciona em horário comercial, mas já vou te ajudar a agendar 😊"</td></tr>
+<tr><td>2. Triagem</td><td>"Você gostaria de saber sobre: 1) Procedimentos estéticos (botox, preenchimento, radiofrequência, microagulhamento, peeling) ou 2) Gastroenterologia/endoscopia/clínica geral?"</td></tr>
+<tr><td>3. Coleta de dados</td><td>"Perfeito! Pode me informar seu nome completo e o melhor horário para a nossa equipe te ligar?"</td></tr>
+<tr><td>4. Confirmação</td><td>"Obrigado, [nome]! Sua solicitação foi registrada e nossa equipe vai confirmar seu horário assim que abrirmos, das 9h às 18h. Até breve!"</td></tr>
+</table>
+
+<h3>Trecho de código: resposta automática fora do horário (WhatsApp Cloud API)</h3>
+<pre><code>// Exemplo em Node.js usando a WhatsApp Business Cloud API
+const horarioComercial = (hora) =&gt; hora &gt;= 9 &amp;&amp; hora &lt; 18;
+
+app.post('/webhook', async (req, res) =&gt; {
+  const mensagem = req.body.entry[0].changes[0].value.messages[0];
+  const telefone = mensagem.from;
+  const horaAtual = new Date().getHours();
+
+  if (!horarioComercial(horaAtual)) {
+    await enviarWhatsApp(telefone,
+      "Olá! Você está em contato com a Spécialiste Estética e Saúde. " +
+      "Nosso atendimento humano é de 9h às 18h, mas já vou registrar seu " +
+      "pedido: você quer saber sobre procedimentos estéticos (1) ou " +
+      "gastroenterologia/clínica geral (2)?"
+    );
+    await salvarLead({ telefone, origem: 'whatsapp', status: 'pre-agendamento' });
+  } else {
+    // encaminha para o atendimento humano normal
+    await notificarRecepcao(telefone, mensagem.text.body);
+  }
+
+  res.sendStatus(200);
+});
+</code></pre>
+
+<h2>O que a clínica ganha</h2>
+<ul>
+<li>Nenhum contato fora do horário comercial fica sem resposta — a primeira impressão já é de clínica organizada e moderna.</li>
+<li>A recepção começa o dia já com uma lista de pré-agendamentos qualificados, em vez de mensagens acumuladas no WhatsApp.</li>
+<li>É possível medir, mês a mês, quantos leads chegaram fora do horário e quantos se converteram em consulta.</li>
+</ul>
+
+<h2>No trabalho completo entregamos</h2>
+<p>Configuração completa do bot conectado ao número de WhatsApp já usado pela Spécialiste <strong>(11) 94524-3653</strong>, com os fluxos de triagem acima, integração com planilha ou agenda (Google Agenda, Google Sheets ou sistema que a clínica já usa) e um relatório simples mostrando quantos leads fora do horário foram recuperados por mês.</p>
+</section>
+</div>
+<p><a class="btn main" href="mailto:d.farm.enterprise1@gmail.com?subject=Agendamento automático 24h via WhatsApp — Spécialiste">Gostou? Responda o e-mail que recebeu e mandamos o orçamento do trabalho completo.</a></p>
+<p class="note">Amostra gratuita feita pela d.Farm a partir de informações públicas do site https://www.specialiste.com.br/. Não há vínculo com a empresa; nenhum dado foi publicado no site dela.</p></div></main>
+<footer><div class="wrap"><span>© 2026 d.Farm</span><a href="mailto:d.farm.enterprise1@gmail.com">d.farm.enterprise1@gmail.com</a></div></footer></body></html>
