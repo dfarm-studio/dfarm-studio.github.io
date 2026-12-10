@@ -5,5 +5,47 @@
   "servico": "Automação de agendamento (chatbot WhatsApp 24h)",
   "data": "2026-12-10",
   "publica": false
+ },
+ {
+  "slug": "fabriplas-embalagens-plasticas",
+  "titulo": "Textos para as 10 categorias do catálogo — Fabriplas",
+  "servico": "Criação de conteúdo para catálogo/site (textos de categorias de produtos)",
+  "data": "2026-12-10",
+  "publica": false
+ },
+ {
+  "slug": "w-brasil-tools",
+  "titulo": "10 descrições prontas para a linha BTFixo — W Brasil Tools",
+  "servico": "Redação de descrições de produtos para e-commerce/catálogo",
+  "data": "2026-12-10",
+  "publica": false
+ },
+ {
+  "slug": "cj-rolamentos",
+  "titulo": "9 descrições de categorias prontas para o catálogo — CJ Rolamentos",
+  "servico": "Catálogo/E-commerce — descrições de produtos",
+  "data": "2026-12-10",
+  "publica": false
+ },
+ {
+  "slug": "encopel-rolamentos",
+  "titulo": "Descrições prontas para \"Produtos Industriais\" — Encopel Rolamentos",
+  "servico": "Criação de catálogo (descrições de produtos)",
+  "data": "2026-12-10",
+  "publica": false
+ },
+ {
+  "slug": "s2m-ferramentas",
+  "titulo": "Descrições de produtos para catálogo — S2M Ferramentas",
+  "servico": "Criação de descrições de produtos para catálogo online",
+  "data": "2026-12-10",
+  "publica": false
+ },
+ {
+  "slug": "industrias-artefama-s-a",
+  "titulo": "Nova página de exportação — Artefama",
+  "servico": "Página de exportação e localização para o inglês",
+  "data": "2026-12-10",
+  "publica": false
  }
 ]
