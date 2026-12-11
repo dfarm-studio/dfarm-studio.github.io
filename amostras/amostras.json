@@ -110,5 +110,26 @@
   "servico": "Tradução e localização de site (pt → en)",
   "data": "2026-12-11",
   "publica": false
+ },
+ {
+  "slug": "clinica-odonto-centro",
+  "titulo": "Diagnóstico + Hero corrigido — Clínica Odonto Centro",
+  "servico": "Correção de site (CRO/UX) — unificação de agendamento e copy da home",
+  "data": "2026-12-11",
+  "publica": false
+ },
+ {
+  "slug": "dental-rio",
+  "titulo": "Página de Convênios corrigida e atualizada — Dental Rio",
+  "servico": "Revisão e atualização de conteúdo (página de Convênios)",
+  "data": "2026-12-11",
+  "publica": false
+ },
+ {
+  "slug": "conmedi",
+  "titulo": "Nova home corrigindo horário e CTA — Conmedi",
+  "servico": "Redesenho de página inicial (landing page)",
+  "data": "2026-12-11",
+  "publica": false
  }
 ]
