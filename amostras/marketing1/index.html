@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Correção do link de telefone na página /contato — Marketing1 (d.Farm)</title><meta name="robots" content="noindex,nofollow"><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet"><link rel="icon" type="image/png" href="../../assets/logo.png"><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../../"><img src="../../assets/logo.png" alt="">d.Farm</a><nav><a href="../../#servicos">Serviços</a></nav></div></header>
+<main class="page"><div class="wrap"><span class="kind">Amostra grátis de desenvolvimento de sites</span>
+<h2 style="margin-top:16px">Correção do link de telefone na página /contato — Marketing1</h2><p class="sub">O link de telefone em /contato usa href=&quot;tel:&quot; vazio, impedindo ligações pelo celular — uma perda direta de leads. Mostramos o diagnóstico e o código corrigido. No trabalho completo, revisamos todos os links de contato (tel, WhatsApp, e-mail) do site e implementamos rastreamento de cliques para medir quantos leads cada canal gera.</p>
+<div class="doc">
+<h2>Diagnóstico rápido: o botão de telefone não funciona no celular</h2>
+<p>Ao analisar a página <strong>/contato</strong> do site da Marketing1, encontramos um problema simples, mas com impacto direto em geração de leads: o link de telefone está configurado como <code>href="tel:"</code>, sem nenhum número associado.</p>
+<p>Na prática, isso significa que qualquer visitante que acesse o site pelo celular — a maioria do tráfego de quem busca "agência de marketing perto de mim" ou clica em um anúncio pago — toca no ícone de telefone, o discador do celular abre, mas <strong>nenhum número é preenchido</strong>. O usuário precisa digitar o número manualmente (que nem aparece na tela) ou simplesmente desiste e sai do site.</p>
+<blockquote>Para uma agência que vende tráfego pago e conversão para seus próprios clientes, ter esse mesmo problema na própria página de contato é um detalhe que pode custar caro: cada clique perdido é um lead pago (via Google Ads ou SEO) que não se converte.</blockquote>
+
+<h3>Onde está o erro (resumo técnico)</h3>
+<table>
+<tr><th>Item</th><th>Situação atual</th><th>Problema</th></tr>
+<tr><td>Link de telefone</td><td><code>&lt;a href="tel: "&gt;Ligar&lt;/a&gt;</code></td><td>Sem número — discador abre vazio</td></tr>
+<tr><td>Impacto</td><td>100% dos acessos mobile à página de contato</td><td>Perda silenciosa de leads por telefone</td></tr>
+<tr><td>Visibilidade</td><td>Erro não aparece no desktop</td><td>Fácil de passar despercebido em testes internos</td></tr>
+</table>
+
+<h3>Código corrigido</h3>
+<p>A solução é simples: inserir o número real da empresa dentro do atributo <code>href</code>, no formato internacional, sem espaços ou caracteres especiais além do "+":</p>
+<pre><code>&lt;!-- Antes (quebrado) --&gt;
+&lt;a href="tel: "&gt;
+  &lt;span&gt;Ligar agora&lt;/span&gt;
+&lt;/a&gt;
+
+&lt;!-- Depois (corrigido) --&gt;
+&lt;a href="tel:+5511XXXXXXXX" aria-label="Ligar para a Marketing1"&gt;
+  &lt;span&gt;Ligar agora&lt;/span&gt;
+&lt;/a&gt;
+</code></pre>
+<p>Basta substituir <code>XXXXXXXX</code> pelo número real de atendimento da Marketing1 (o mesmo que hoje aparece apenas como texto, se houver, ou o número de WhatsApp comercial, caso o telefone fixo não seja monitorado).</p>
+
+<h3>Checklist que recomendamos revisar junto</h3>
+<ul>
+<li>Confirmar se o link de <strong>WhatsApp</strong> no rodapé e no menu abre uma conversa com número e mensagem pré-preenchida (<code>https://wa.me/55XXXXXXXXXXX?text=Olá...</code>), não apenas um ícone decorativo.</li>
+<li>Verificar se o link de <strong>e-mail</strong> usa <code>mailto:info@marketing1.com.br</code> corretamente em todas as páginas, não só na de contato.</li>
+<li>Adicionar o endereço completo (Av. Copacabana, 325 — sala 1014, Barueri/SP) como link clicável para o Google Maps, facilitando quem busca a agência no mobile.</li>
+<li>Padronizar esses três canais (telefone, WhatsApp, e-mail) em todas as páginas onde aparecem — não só no rodapé, mas também no cabeçalho e na página de contato.</li>
+</ul>
+
+<h3>O que entregaríamos no trabalho completo</h3>
+<p>No projeto completo de desenvolvimento, faríamos uma auditoria de todos os pontos de conversão do site (links de contato, formulário, CTAs, botões de WhatsApp), corrigiríamos cada inconsistência encontrada e implementaríamos rastreamento de clique por canal (telefone, WhatsApp, formulário) via Google Tag Manager — para que a própria Marketing1 saiba, com dados, qual canal traz mais leads qualificados.</p>
+</div>
+<p><a class="btn main" href="mailto:d.farm.enterprise1@gmail.com?subject=Correção do link de telefone na página /contato — Marketing1">Gostou? Responda o e-mail que recebeu e mandamos o orçamento do trabalho completo.</a></p>
+<p class="note">Amostra gratuita feita pela d.Farm a partir de informações públicas do site https://www.marketing1.com.br. Não há vínculo com a empresa; nenhum dado foi publicado no site dela.</p></div></main>
+<footer><div class="wrap"><span>© 2026 d.Farm</span><a href="mailto:d.farm.enterprise1@gmail.com">d.farm.enterprise1@gmail.com</a></div></footer></body></html>

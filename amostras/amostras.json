@@ -75,5 +75,40 @@
   "servico": "Correção de site / CMS (conteúdo dinâmico quebrado)",
   "data": "2026-12-10",
   "publica": false
+ },
+ {
+  "slug": "clear-sites",
+  "titulo": "Correção do link duplicado + robô de QA — Clear Sites",
+  "servico": "Automação de QA / Monitoramento de Links",
+  "data": "2026-12-11",
+  "publica": false
+ },
+ {
+  "slug": "digital-marketing-br",
+  "titulo": "Auditoria do rodapé e redes sociais — Digital Marketing Br",
+  "servico": "Auditoria de Presença Digital e Credibilidade Online",
+  "data": "2026-12-11",
+  "publica": false
+ },
+ {
+  "slug": "marketing1",
+  "titulo": "Correção do link de telefone na página /contato — Marketing1",
+  "servico": "Desenvolvimento de Sites",
+  "data": "2026-12-11",
+  "publica": false
+ },
+ {
+  "slug": "m-agencia-digital",
+  "titulo": "Nova página inicial (protótipo) — M Agência Digital",
+  "servico": "Criação de site / nova página inicial",
+  "data": "2026-12-11",
+  "publica": false
+ },
+ {
+  "slug": "agencia-alcantara",
+  "titulo": "Página /en 100% em inglês — Agência Alcantara",
+  "servico": "Tradução e localização de site (pt → en)",
+  "data": "2026-12-11",
+  "publica": false
  }
 ]

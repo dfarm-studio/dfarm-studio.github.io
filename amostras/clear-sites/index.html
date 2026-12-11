@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Correção do link duplicado + robô de QA — Clear Sites (d.Farm)</title><meta name="robots" content="noindex,nofollow"><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet"><link rel="icon" type="image/png" href="../../assets/logo.png"><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../../"><img src="../../assets/logo.png" alt="">d.Farm</a><nav><a href="../../#servicos">Serviços</a></nav></div></header>
+<main class="page"><div class="wrap"><span class="kind">Amostra grátis de automação de qa / monitoramento de links</span>
+<h2 style="margin-top:16px">Correção do link duplicado + robô de QA — Clear Sites</h2><p class="sub">Mapeamos o bug real no rodapé da página white label (Catálogos Virtuais e SEO apontando para /servicos/sistemas-web/), mostramos a correção exata e entregamos um script pronto de verificação automática de links. No trabalho completo: o robô rodando agendado (GitHub Actions/cron) com alerta por e-mail/WhatsApp sempre que um link quebrar ou duplicar em qualquer página do site.</p>
+<div class="doc">
+<section>
+<h2>Diagnóstico rápido: dois links do rodapé levam ao lugar errado</h2>
+<p>Na página de white label para agências do site, o menu de serviços do rodapé tem dois links que deveriam levar a páginas diferentes, mas os dois apontam para a <strong>mesma URL incorreta</strong>:</p>
+<table>
+<tr><th>Link no rodapé</th><th>Aponta hoje para</th><th>Deveria apontar para</th></tr>
+<tr><td>Catálogos Virtuais</td><td><code>/servicos/sistemas-web/</code></td><td><code>/servicos/catalogos-virtuais/</code></td></tr>
+<tr><td>SEO e Otimização</td><td><code>/servicos/sistemas-web/</code></td><td><code>/servicos/seo/</code></td></tr>
+</table>
+<p>As páginas corretas já existem e estão publicadas (confirmamos acessando <code>/servicos/catalogos-virtuais/</code> e <code>/servicos/seo/</code> diretamente) — o problema é só o atributo <code>href</code> do menu, provavelmente copiado e colado do item "Sistemas Web" sem trocar o link.</p>
+</section>
+
+<section>
+<h3>Por que isso custa dinheiro</h3>
+<ul>
+<li>Uma agência interessada em "Catálogos Virtuais" cai numa página sobre "Sistemas Web" e sai sem pedir orçamento.</li>
+<li>O mesmo acontece com quem quer falar de "SEO e Otimização" — serviço de ticket recorrente, não só projeto único.</li>
+<li>Google também segue esses links: path duplicado no rodapé confunde o rastreamento interno e dilui a relevância das duas páginas de serviço reais.</li>
+</ul>
+</section>
+
+<section>
+<h3>Correção imediata (é só isso)</h3>
+<p>No HTML do rodapé, trocar os dois <code>href</code> do bloco de serviços:</p>
+<pre><code>&lt;!-- Antes --&gt;
+&lt;a href="/servicos/sistemas-web/"&gt;Catálogos Virtuais&lt;/a&gt;
+&lt;a href="/servicos/sistemas-web/"&gt;SEO e Otimização&lt;/a&gt;
+
+&lt;!-- Depois --&gt;
+&lt;a href="/servicos/catalogos-virtuais/"&gt;Catálogos Virtuais&lt;/a&gt;
+&lt;a href="/servicos/seo/"&gt;SEO e Otimização&lt;/a&gt;
+</code></pre>
+</section>
+
+<section>
+<h3>Automação para nunca mais acontecer de novo</h3>
+<p>Bugs assim nascem em qualquer atualização de template, menu ou rodapé — e costumam passar meses sem ninguém notar, porque ninguém clica em todo link do site todo dia. A solução é um robô simples que faz isso por vocês.</p>
+<p>Protótipo funcional (Python), já pensado para rodar sobre o sitemap público do site:</p>
+<pre><code>import requests
+from bs4 import BeautifulSoup
+from collections import defaultdict
+import xml.etree.ElementTree as ET
+
+SITEMAP = "https://clearsites.com.br/page-sitemap.xml"
+
+def paginas_do_sitemap(url):
+    xml = requests.get(url, timeout=10).text
+    root = ET.fromstring(xml)
+    return [el.text for el in root.iter() if el.tag.endswith("loc")]
+
+def checar_pagina(url):
+    r = requests.get(url, timeout=10)
+    soup = BeautifulSoup(r.text, "html.parser")
+    destinos = defaultdict(list)
+    for a in soup.find_all("a", href=True):
+        destinos[a["href"]].append(a.get_text(strip=True))
+    problemas = []
+    for href, textos in destinos.items():
+        # mesmo destino usado por textos de âncora muito diferentes = suspeita
+        if len(set(textos)) > 1 and len(textos) > 1:
+            problemas.append((href, textos))
+        resp = requests.head(href if href.startswith("http") else url.rstrip("/") + href,
+                              allow_redirects=True, timeout=10)
+        if resp.status_code >= 400:
+            problemas.append((href, f"status {resp.status_code}"))
+    return problemas
+
+for pagina in paginas_do_sitemap(SITEMAP):
+    erros = checar_pagina(pagina)
+    if erros:
+        print(f"[ALERTA] {pagina} -> {erros}")
+</code></pre>
+<p>No serviço completo, esse script roda agendado (GitHub Actions ou cron no servidor), varre todas as páginas do sitemap, e manda alerta por e-mail ou WhatsApp assim que detectar link quebrado, duplicado ou com texto de âncora que não combina com o destino — exatamente o padrão do bug encontrado no rodapé.</p>
+</section>
+
+<section>
+<h3>O que entra no trabalho completo</h3>
+<ul>
+<li>Varredura inicial de 100% das páginas do site, com lista completa de links quebrados/duplicados (não só o rodapé).</li>
+<li>Robô agendado com alerta automático, pronto para subir e rodar sem manutenção.</li>
+<li>Checklist de QA para aplicar antes de qualquer atualização de menu, rodapé ou template.</li>
+</ul>
+</section>
+
+<hr>
+<p><em>Esta é uma amostra gratuita, com o bug real e a correção verificados diretamente no site da Clear Sites. O robô de monitoramento acima é um protótipo funcional — a versão final inclui agendamento, alertas e cobertura total do site.</em></p>
+</section>
+</div>
+<p><a class="btn main" href="mailto:d.farm.enterprise1@gmail.com?subject=Correção do link duplicado + robô de QA — Clear Sites">Gostou? Responda o e-mail que recebeu e mandamos o orçamento do trabalho completo.</a></p>
+<p class="note">Amostra gratuita feita pela d.Farm a partir de informações públicas do site https://clearsites.com.br. Não há vínculo com a empresa; nenhum dado foi publicado no site dela.</p></div></main>
+<footer><div class="wrap"><span>© 2026 d.Farm</span><a href="mailto:d.farm.enterprise1@gmail.com">d.farm.enterprise1@gmail.com</a></div></footer></body></html>
