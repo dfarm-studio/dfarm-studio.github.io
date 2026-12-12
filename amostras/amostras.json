@@ -166,5 +166,19 @@
   "servico": "Auditoria técnica de site e correção de links",
   "data": "2026-12-12",
   "publica": false
+ },
+ {
+  "slug": "sosites",
+  "titulo": "Diagnóstico: rodapé de 2019 e falta de WhatsApp — SóSites",
+  "servico": "Site novo ou redesign completo + Atendimento automático no WhatsApp",
+  "data": "2026-12-12",
+  "publica": false
+ },
+ {
+  "slug": "trii",
+  "titulo": "Diagnóstico: selos de credibilidade quebrados — Trii",
+  "servico": "Manutenção e monitoramento mensal do site",
+  "data": "2026-12-12",
+  "publica": false
  }
 ]
