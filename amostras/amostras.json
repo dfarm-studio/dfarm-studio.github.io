@@ -180,5 +180,33 @@
   "servico": "Manutenção e monitoramento mensal do site",
   "data": "2026-12-12",
   "publica": false
+ },
+ {
+  "slug": "clinica-alpha-fisioterapia",
+  "titulo": "Atendimento automático 24h no WhatsApp — Clínica Alpha Fisioterapia",
+  "servico": "Atendimento e agendamento automático no WhatsApp e no site",
+  "data": "2026-12-12",
+  "publica": false
+ },
+ {
+  "slug": "estetica-e-arte",
+  "titulo": "Agendamento confirmado na hora, sem espera por telefone — Estética & Arte",
+  "servico": "Atendimento e agendamento automático no WhatsApp e no site",
+  "data": "2026-12-12",
+  "publica": false
+ },
+ {
+  "slug": "estudio-mais-estetica",
+  "titulo": "Assistente de WhatsApp com agenda integrada — Estúdio Mais Estética",
+  "servico": "Atendimento e agendamento automático no WhatsApp e no site",
+  "data": "2026-12-12",
+  "publica": false
+ },
+ {
+  "slug": "estetica-corpo-e-alma",
+  "titulo": "Agendamento automático no WhatsApp — Estética Corpo e Alma",
+  "servico": "Atendimento e agendamento automático no WhatsApp",
+  "data": "2026-12-12",
+  "publica": false
  }
 ]
