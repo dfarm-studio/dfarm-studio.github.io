@@ -14,68 +14,60 @@ LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32
         '<circle cx="22.5" cy="21.5" r="2.2" fill="#b6e35a"/></svg>')
 
 SERVICOS = [
-    ("Sites e landing pages", "Websites & landing pages",
-     "Site novo, redesign ou versão mobile, rápido e pronto para converter. Em HTML, React ou WordPress.",
-     "New site, redesign or mobile version, fast and built to convert. HTML, React or WordPress.",
+    ("Sites completos", "Complete websites",
+     "Site novo ou redesign publicado e funcionando: celular, velocidade, SEO técnico, WhatsApp e formulário que chega ao comercial.",
+     "New site or redesign, live and working: mobile, speed, technical SEO, WhatsApp and a contact form that reaches sales.",
+     "a partir de R$ 1.500", "from US$ 400"),
+    ("Landing pages que captam", "Lead-capture landing pages",
+     "Página de serviço ou campanha com os contatos indo direto para planilha, CRM ou WhatsApp.",
+     "Service or campaign page with leads going straight to your sheet, CRM or WhatsApp.",
      "a partir de R$ 900", "from US$ 250"),
-    ("Lojas e catálogos online", "Online stores & catalogs",
-     "Cadastro e descrições de produtos que vendem e aparecem nas buscas, em lotes.",
-     "Product listings and descriptions that sell and rank, in batches.",
-     "R$ 400 / 50 produtos", "US$ 100 / 50 products"),
-    ("Chatbots de atendimento", "Customer-service chatbots",
-     "Atendimento automático no site, WhatsApp ou e-mail, treinado com as perguntas reais dos seus clientes.",
-     "Automated support on your site, WhatsApp or email, trained on your customers' real questions.",
-     "a partir de R$ 1.200", "from US$ 300"),
-    ("Automações e integrações", "Automations & integrations",
-     "Fim do retrabalho: planilhas automáticas, Python, APIs, Zapier, Make e n8n ligando seus sistemas.",
-     "No more busywork: automated spreadsheets, Python, APIs, Zapier, Make and n8n connecting your tools.",
-     "a partir de R$ 300", "from US$ 80"),
-    ("Dashboards e dados", "Dashboards & data",
-     "Painéis em Looker Studio, Power BI ou Sheets; limpeza e conciliação de dados.",
-     "Dashboards in Looker Studio, Power BI or Sheets; data cleaning and reconciliation.",
-     "a partir de R$ 500", "from US$ 120"),
-    ("Coleta de dados da web", "Web data extraction",
-     "Listas, preços de concorrentes e informações públicas coletadas por robôs, prontas em planilha.",
-     "Lists, competitor prices and public information collected by bots, delivered as spreadsheets.",
-     "a partir de R$ 300", "from US$ 80"),
-    ("Apps internos e MVPs", "Internal apps & MVPs",
-     "Painéis, formulários, sistemas simples e protótipos para validar uma ideia rápido.",
-     "Admin panels, forms, simple systems and prototypes to validate an idea fast.",
-     "a partir de R$ 2.000", "from US$ 500"),
-    ("Conteúdo e marketing", "Content & marketing",
-     "Artigos de blog para Google, textos de site e anúncios, e-mails e roteiros, em pacote mensal.",
-     "SEO blog posts, website and ad copy, emails and scripts, as a monthly package.",
-     "a partir de R$ 600/mês", "from US$ 150/month"),
-    ("Tradução e localização", "Translation & localization",
-     "Português, inglês e espanhol para sites, apps, documentos e legendas.",
-     "Portuguese, English and Spanish for websites, apps, documents and subtitles.",
-     "R$ 0,25 por palavra", "US$ 0.05 per word"),
-    ("Pesquisa de mercado", "Market research",
-     "Concorrentes, fornecedores e oportunidades no Brasil e na América Latina, com relatório claro.",
-     "Competitors, suppliers and opportunities in Brazil and Latin America, in a clear report.",
+    ("Atendimento e agendamento automático", "Automated support & booking",
+     "Assistente no WhatsApp e no site treinado com as informações da sua empresa: responde, agenda e passa para a equipe quando precisa.",
+     "An assistant on WhatsApp and your site trained on your business: it answers, books and hands over to your team when needed.",
+     "a partir de R$ 1.500", "from US$ 400"),
+    ("Automação de processos", "Process automation",
+     "Orçamentos, pedidos, cobranças e relatórios rodando sozinhos entre planilhas, ERP e APIs (n8n, Make, Python).",
+     "Quotes, orders, billing and reports running on their own across sheets, ERP and APIs (n8n, Make, Python).",
+     "a partir de R$ 600", "from US$ 150"),
+    ("Painéis de gestão", "Management dashboards",
+     "Vendas, financeiro e marketing num painel ligado aos seus dados, atualizado sozinho.",
+     "Sales, finance and marketing in one dashboard connected to your data, always up to date.",
+     "a partir de R$ 800", "from US$ 200"),
+    ("Loja e catálogo online", "Online store & catalog",
+     "Montagem completa com cadastro dos produtos, pedido de orçamento online e versão em inglês ou espanhol para exportar.",
+     "Full build with product setup, online quote requests and an English or Spanish version for export.",
+     "a partir de R$ 1.500", "from US$ 400"),
+    ("Manutenção mensal do site", "Monthly website care",
+     "Checagem semanal de links, formulários, velocidade e segurança, mais pequenas alterações quando você pedir.",
+     "Weekly checks of links, forms, speed and security, plus small changes whenever you ask.",
+     "a partir de R$ 250/mês", "from US$ 60/month"),
+    ("Sistemas internos e MVPs", "Internal systems & MVPs",
+     "Painéis, cadastros, portais de cliente e protótipos para validar uma ideia rápido.",
+     "Admin panels, records, client portals and prototypes to validate an idea fast.",
+     "a partir de R$ 3.000", "from US$ 800"),
+    ("Monitoramento de dados", "Data monitoring",
+     "Preços de concorrentes, licitações e leads públicos coletados por robôs, com relatório recorrente.",
+     "Competitor prices, tenders and public leads collected by bots, with a recurring report.",
      "a partir de R$ 400", "from US$ 100"),
-    ("Documentos", "Documents",
-     "PDF para Word ou Excel, digitação, formatação, modelos e propostas comerciais.",
-     "PDF to Word or Excel, typing, formatting, templates and sales proposals.",
-     "a partir de R$ 150", "from US$ 40"),
-    ("Código e testes", "Code & testing",
-     "Correção de bugs, testes automatizados, revisão de código e documentação técnica.",
-     "Bug fixes, automated tests, code review and technical documentation.",
+    ("Software para empresas de tecnologia", "Software for tech companies",
+     "Correção de bugs, testes automatizados e integrações para quem tem backlog de produto.",
+     "Bug fixes, automated tests and integrations for teams with a product backlog.",
      "a partir de R$ 300", "from US$ 60"),
     ("Terceirização para agências", "White-label for agencies",
-     "Desenvolvimento, conteúdo e automação entregues com a marca da sua agência.",
-     "Development, content and automation delivered under your agency's brand.",
+     "Sites, landing pages, automações e chatbots entregues com a marca da sua agência.",
+     "Websites, landing pages, automations and chatbots delivered under your agency's brand.",
      "preço de parceiro", "partner pricing"),
 ]
 
 TXT = {
  "pt": dict(
   lang="pt-BR", title="d.Farm — estúdio digital com IA", other="en/", other_label="EN",
-  desc="Sites, chatbots, automações, dados, conteúdo e tradução feitos com IA de ponta. Amostra grátis antes de fechar.",
+  desc="Sites, atendimento automático no WhatsApp, automações e sistemas feitos com IA de ponta. Amostra grátis antes de fechar.",
   nav=("Como funciona", "Serviços", "Amostras", "Parceiros", "Perguntas"),
   eyebrow="Estúdio digital com IA",
   h1="O trabalho digital da sua empresa, pronto em dias.",
-  lead=("A d.Farm faz sites, chatbots, automações, dados, conteúdo e tradução usando IA de ponta (Claude e Codex), "
+  lead=("A d.Farm faz sites, atendimento automático, automações e sistemas usando IA de ponta (Claude e Codex), "
         "com checagem automática em cada etapa. Você vê uma amostra grátis antes de pagar qualquer coisa."),
   cta="Pedir uma amostra grátis", cta2="Ver serviços e preços",
   how_h="Como funciona", how_sub="Sem reunião longa e sem proposta de 20 páginas.",
@@ -106,11 +98,11 @@ TXT = {
  ),
  "en": dict(
   lang="en", title="d.Farm — AI-powered digital studio", other="../", other_label="PT",
-  desc="Websites, chatbots, automations, data, content and translation built with frontier AI. Free sample before you commit.",
+  desc="Websites, automated WhatsApp support, automations and systems built with frontier AI. Free sample before you commit.",
   nav=("How it works", "Services", "Samples", "Partners", "FAQ"),
   eyebrow="AI-powered digital studio",
   h1="Your company's digital work, done in days.",
-  lead=("d.Farm builds websites, chatbots, automations, data pipelines, content and translations using frontier AI "
+  lead=("d.Farm builds websites, automated support, automations and systems using frontier AI "
         "(Claude and Codex), with automated checks at every step. You see a free sample before paying anything."),
   cta="Get a free sample", cta2="See services and prices",
   how_h="How it works", how_sub="No long meetings, no 20-page proposals.",
@@ -154,7 +146,7 @@ def amostras():
 EXTRA = {
     "pt": dict(h1="Sites, automações e IA para a sua empresa, prontos em dias.",
                lead=("A d.Farm é um estúdio digital que trabalha com IA de ponta (Claude e Codex). Fazemos sites, "
-                     "chatbots, automações, painéis de dados e conteúdo, e você vê uma amostra grátis antes de pagar."),
+                     "atendimento automático no WhatsApp, automações e painéis de gestão, e você vê uma amostra grátis antes de pagar."),
                trust=["<b>Amostra grátis</b> em até 1 dia útil", "<b>Preço fechado</b> antes de começar",
                       "<b>Pix ou USDC</b>, em português, inglês e espanhol"],
                show_h="O tipo de coisa que entregamos", show_sub="Dois projetos de demonstração, feitos do jeito que fazemos para clientes.",
@@ -163,8 +155,8 @@ EXTRA = {
                demo="Empresa fictícia, só para demonstração.", nav_cta="Pedir amostra",
                fim_h="Quer ver uma amostra do seu projeto?", fim_sub="Mande o link do seu site e o que você precisa. Respondemos em até 1 dia útil com uma amostra pronta, sem compromisso."),
     "en": dict(h1="Websites, automations and AI for your business, done in days.",
-               lead=("d.Farm is a digital studio working with frontier AI (Claude and Codex). We build websites, chatbots, "
-                     "automations, data dashboards and content, and you see a free sample before you pay."),
+               lead=("d.Farm is a digital studio working with frontier AI (Claude and Codex). We build websites, "
+                     "automated WhatsApp support, automations and management dashboards, and you see a free sample before you pay."),
                trust=["<b>Free sample</b> within 1 business day", "<b>Fixed price</b> before we start",
                       "<b>USDC or Pix</b>, in English, Portuguese and Spanish"],
                show_h="The kind of work we deliver", show_sub="Two demo projects, built the way we build for clients.",
@@ -176,12 +168,12 @@ EXTRA = {
 FONTES = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
           '<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet">')
 GRUPOS = {
-    "pt": [("Construir", "Para estar no ar e vender online.", [0, 1, 6, 2]),
-           ("Automatizar", "Para parar de perder horas com tarefa repetida.", [3, 4, 5, 11]),
-           ("Comunicar", "Para ser entendido e encontrado.", [7, 8, 9, 10])],
-    "en": [("Build", "To be online and sell online.", [0, 1, 6, 2]),
-           ("Automate", "To stop losing hours to repetitive work.", [3, 4, 5, 11]),
-           ("Communicate", "To be understood and found.", [7, 8, 9, 10])],
+    "pt": [("Construir", "Para estar no ar e vender online.", [0, 1, 5, 7]),
+           ("Automatizar", "Para parar de perder clientes e horas com tarefa repetida.", [2, 3, 4, 8]),
+           ("Manter", "Para o site e os sistemas seguirem funcionando.", [6, 9])],
+    "en": [("Build", "To be online and sell online.", [0, 1, 5, 7]),
+           ("Automate", "To stop losing customers and hours to repetitive work.", [2, 3, 4, 8]),
+           ("Maintain", "To keep your site and systems running.", [6, 9])],
 }
 
 
@@ -194,7 +186,7 @@ def pagina(lg):
         itens = "".join(f'<div class="item"><b>{e(SERVICOS[k][i])}</b><span>{e(SERVICOS[k][2 + i])}</span>'
                         f'<em>{e(SERVICOS[k][4 + i])}</em></div>' for k in idx)
         grupos += f'<div class="group"><h3>{e(nome)}</h3><p class="why">{e(porque)}</p>{itens}</div>'
-    ag = SERVICOS[12]
+    ag = SERVICOS[-1]
     passos = "".join(f'<div class="step"><small>{n}</small><h3>{e(a)}</h3><p>{e(b)}</p></div>'
                      for n, (a, b) in enumerate(t["steps"], 1))
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in t["faq"])
