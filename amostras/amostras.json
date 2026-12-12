@@ -131,5 +131,19 @@
   "servico": "Redesenho de página inicial (landing page)",
   "data": "2026-12-11",
   "publica": false
+ },
+ {
+  "slug": "pousada-paisagem",
+  "titulo": "Página de Contato traduzida para o inglês — Pousada Paisagem",
+  "servico": "Tradução/Localização",
+  "data": "2026-12-12",
+  "publica": false
+ },
+ {
+  "slug": "in-viaggio-turismo",
+  "titulo": "Seção \"Pacotes e Valores\" — In Viaggio Turismo",
+  "servico": "Landing page / Página de preços",
+  "data": "2026-12-12",
+  "publica": false
  }
 ]
