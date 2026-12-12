@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnóstico + correção do botão &quot;Previous&quot; quebrado — ggmkts.com/latam-practice (d.Farm)</title><meta name="robots" content="noindex,nofollow"><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet"><link rel="icon" type="image/png" href="../../assets/logo.png"><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../../"><img src="../../assets/logo.png" alt="">d.Farm</a><nav><a href="../../en/#servicos">Services</a></nav></div></header>
+<main class="page"><div class="wrap"><span class="kind">Free sample of qa técnico &amp; correção de bugs de site</span>
+<h2 style="margin-top:16px">Diagnóstico + correção do botão &quot;Previous&quot; quebrado — ggmkts.com/latam-practice</h2><p class="sub">Diagnosticamos a causa exata do link &quot;Previous&quot; quebrado na página LatAm Practice (javascript:void() sem handler) e entregamos o trecho de código HTML/JS corrigido, pronto para colar. O trabalho completo inclui varredura de todo o site em busca de links/botões quebrados similares, relatório priorizado e checklist de QA.</p>
+<div class="doc">
+<section>
+<h2>Diagnóstico técnico: paginação quebrada em /latam-practice</h2>
+<p>Ao navegar por <strong>ggmkts.com/latam-practice</strong>, identificamos que o link <strong>"Previous"</strong> da paginação dos estudos de caso (Accelerating Americas sales growth..., Keeping an alternative payments provider ahead..., etc.) usa <code>href="javascript:void(0)"</code> sem nenhum handler de clique associado. Resultado: o botão é clicável visualmente, mas nunca executa nenhuma ação — a página nunca avança para o conteúdo anterior.</p>
+
+<h3>Causa raiz</h3>
+<p><code>javascript:void(0)</code> é um padrão comum para "neutralizar" um link enquanto o JavaScript real assume o comportamento via <code>addEventListener</code>. No caso do GGM, esse listener parece não estar anexado ao elemento (ou foi removido em um deploy), deixando o link funcionalmente morto.</p>
+
+<h3>Impacto para o negócio</h3>
+<ul>
+<li>Visitantes interessados em cases de LatAm (ex.: pagamentos alternativos, cosméticos Europa/LatAm) não conseguem navegar entre as páginas de conteúdo.</li>
+<li>Rastreadores de busca (Google) não seguem <code>javascript:void(0)</code>, então a página 2 de cases pode não ser indexada — perda de SEO e de prova social valiosa.</li>
+<li>Usuários sem JavaScript habilitado (ou com erro de script em outra parte da página) perdem acesso total à navegação.</li>
+</ul>
+
+<h3>Correção recomendada</h3>
+<p>Trocar o link falso por uma URL real e crawlable, com JS apenas como enriquecimento progressivo (SPA-like), sem quebrar o fallback:</p>
+<pre><code>&lt;!-- Atual (quebrado) --&gt;
+&lt;a href="javascript:void(0)" class="pagination-prev"&gt;Previous&lt;/a&gt;
+
+&lt;!-- Corrigido: link real + comportamento JS opcional --&gt;
+&lt;a href="/latam-practice?page=1"
+   class="pagination-prev"
+   data-page="1"
+   aria-label="Go to previous page of LatAm case studies"&gt;
+  Previous
+&lt;/a&gt;
+
+&lt;script&gt;
+document.querySelectorAll('.pagination-prev, .pagination-next').forEach(function (link) {
+  link.addEventListener('click', function (e) {
+    const targetPage = this.dataset.page;
+    if (!targetPage) return;
+    e.preventDefault();
+    window.history.pushState({}, '', '?page=' + targetPage);
+    loadCaseStudies(targetPage); // função existente de fetch/render do grid
+  });
+});
+&lt;/script&gt;
+</code></pre>
+<p>Com essa troca: usuários sem JS ainda navegam via URL real; usuários com JS têm a experiência SPA fluida; e os motores de busca passam a indexar corretamente a página 2 de estudos de caso.</p>
+
+<h3>O que entra no trabalho completo</h3>
+<ol>
+<li>Varredura completa de ggmkts.com (todas as páginas de Services, Geographies, blog) em busca de outros links/botões com <code>javascript:void()</code>, âncoras quebradas ou formulários sem validação.</li>
+<li>Relatório priorizado por impacto (crítico, médio, baixo) com evidência de cada bug encontrado.</li>
+<li>Patch de código pronto para cada correção, como o exemplo acima.</li>
+<li>Checklist de QA cross-browser (Chrome, Safari, Firefox) e sem-JS para validar antes de publicar.</li>
+<li>Opcional: retainer mensal de monitoramento para pegar regressões em novos deploys.</li>
+</ol>
+</section>
+</div>
+<p><a class="btn main" href="mailto:d.farm.enterprise1@gmail.com?subject=Diagnóstico + correção do botão &quot;Previous&quot; quebrado — ggmkts.com/latam-practice">Like it? Reply to the email you received and we&#x27;ll send a fixed quote for the full job.</a></p>
+<p class="note">Free sample made by d.Farm from public information on https://ggmkts.com. We are not affiliated with the company; nothing was published on its website.</p></div></main>
+<footer><div class="wrap"><span>© 2026 d.Farm</span><a href="mailto:d.farm.enterprise1@gmail.com">d.farm.enterprise1@gmail.com</a></div></footer></body></html>

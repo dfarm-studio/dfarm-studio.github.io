@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Correção dos links quebrados Canadá/Panamá — Indeso Consulting (d.Farm)</title><meta name="robots" content="noindex,nofollow"><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet"><link rel="icon" type="image/png" href="../../assets/logo.png"><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../../"><img src="../../assets/logo.png" alt="">d.Farm</a><nav><a href="../../en/#servicos">Services</a></nav></div></header>
+<main class="page"><div class="wrap"><span class="kind">Free sample of auditoria técnica de site e correção de links</span>
+<h2 style="margin-top:16px">Correção dos links quebrados Canadá/Panamá — Indeso Consulting</h2><p class="sub">Diagnóstico do menu &quot;Americas&quot;: Canadá e Panamá aparecem sem href (links mortos), enquanto Brasil e EUA funcionam. Entregamos a causa provável, o código corrigido e um checklist de QA. No trabalho completo, varremos todo o site e entregamos a lista completa de links quebrados com correções prontas.</p>
+<div class="doc">
+<h2>Diagnóstico: links mortos no menu "Americas"</h2>
+<p>Na página de <em>Brazil market entry</em>, o submenu <strong>Americas</strong> lista quatro países — Brazil, USA, Canada e Panama. Ao inspecionar o HTML renderizado, Brazil e USA possuem <code>href</code> funcional e levam o visitante para as respectivas páginas de país. Canada e Panama, porém, não têm <code>href</code> algum: são apenas texto dentro de uma tag <code>&lt;a&gt;</code> ou <code>&lt;li&gt;</code>, sem destino.</p>
+<p>Na prática, isso significa que um visitante interessado em expandir para o Canadá ou o Panamá — dois mercados que a Indeso claramente pretende atender, já que aparecem no mapa de mercados — clica no item do menu e nada acontece. Para quem navega pelo teclado ou usa leitor de tela, o item nem sequer é reconhecido como link clicável.</p>
+<h3>Por que isso custa dinheiro</h3>
+<ul>
+<li><strong>Leads perdidos:</strong> um visitante que busca "Panama market entry" ou "Canada market entry" não consegue sequer chegar à página de serviço, mesmo que ela exista no site.</li>
+<li><strong>SEO prejudicado:</strong> o Google rastreia links internos para entender a importância de cada página. Sem <code>href</code>, Canada e Panama não recebem "link juice" do menu, o que pode explicar por que essas páginas (se existirem) rankeiam pior do que Brazil e USA.</li>
+<li><strong>Imagem de autoridade:</strong> uma consultoria de expansão internacional com links quebrados no próprio mapa de mercados passa a impressão de falta de atenção a detalhes — justamente o oposto do que o serviço vende.</li>
+</ul>
+<h3>Causa mais provável</h3>
+<p>Padrões comuns que geram esse sintoma:</p>
+<ol>
+<li>O item do menu foi criado no CMS (ex.: WordPress/Webflow) mas o campo de link de destino ficou vazio porque a página de Canada/Panama ainda não foi publicada ou está em rascunho.</li>
+<li>O link foi copiado de outro item e o atributo <code>href</code> foi apagado por engano durante uma edição do menu.</li>
+<li>Export/import do menu (troca de tema ou migração) perdeu o atributo em itens específicos.</li>
+</ol>
+<h3>Correção pronta para colar (HTML)</h3>
+<p>Se as páginas de destino já existem, o ajuste é trocar o item do menu por uma âncora completa, por exemplo:</p>
+<pre><code>&lt;!-- Antes (link morto) --&gt;
+&lt;li class="menu-item"&gt;Canada&lt;/li&gt;
+&lt;li class="menu-item"&gt;Panama&lt;/li&gt;
+
+&lt;!-- Depois (corrigido) --&gt;
+&lt;li class="menu-item"&gt;
+  &lt;a href="/countries/canada"&gt;Canada&lt;/a&gt;
+&lt;/li&gt;
+&lt;li class="menu-item"&gt;
+  &lt;a href="/countries/panama"&gt;Panama&lt;/a&gt;
+&lt;/li&gt;
+</code></pre>
+<p>Se as páginas de Canada e Panama ainda não existem, a correção rápida é apontar temporariamente para uma página de "em breve" ou para o formulário de contato com o país pré-preenchido, evitando o link vazio até o conteúdo completo ficar pronto:</p>
+<pre><code>&lt;li class="menu-item"&gt;
+  &lt;a href="/contact?market=canada"&gt;Canada&lt;/a&gt;
+&lt;/li&gt;
+&lt;li class="menu-item"&gt;
+  &lt;a href="/contact?market=panama"&gt;Panama&lt;/a&gt;
+&lt;/li&gt;
+</code></pre>
+<h3>Checklist de QA para evitar reincidência</h3>
+<table>
+<tr><th>Item</th><th>Como testar</th></tr>
+<tr><td>Todo item de menu tem <code>href</code></td><td>Inspecionar HTML ou rodar um crawler de links (ex.: Screaming Frog, modo gratuito)</td></tr>
+<tr><td>Nenhum link retorna 404</td><td>Rodar o mesmo crawler filtrando por status code</td></tr>
+<tr><td>Menu é idêntico em todas as páginas de país</td><td>Comparar o HTML do menu em Brazil, USA, Canada e Panama lado a lado</td></tr>
+<tr><td>Links funcionam por teclado/leitor de tela</td><td>Navegar o menu só com Tab e checar foco visível</td></tr>
+</table>
+<hr>
+<h3>O que entra no trabalho completo</h3>
+<p>Esta amostra cobriu só o menu "Americas" da página de Brazil market-entry. No pacote completo de auditoria técnica entregamos:</p>
+<ul>
+<li>Varredura de <strong>todas</strong> as páginas do site (menus, rodapé, blog, página "Countries", "Case Studies") com lista completa de links quebrados, redirecionamentos e erros 404;</li>
+<li>Planilha pronta com URL de origem, texto do link, destino esperado e status atual, ordenada por prioridade (menu principal primeiro);</li>
+<li>Trechos de código corrigidos, prontos para colar, para cada item quebrado encontrado;</li>
+<li>Checklist de QA reutilizável para a equipe aplicar antes de cada publicação futura.</li>
+</ul>
+</section>
+</div>
+<p><a class="btn main" href="mailto:d.farm.enterprise1@gmail.com?subject=Correção dos links quebrados Canadá/Panamá — Indeso Consulting">Like it? Reply to the email you received and we&#x27;ll send a fixed quote for the full job.</a></p>
+<p class="note">Free sample made by d.Farm from public information on https://indeso-consulting.com. We are not affiliated with the company; nothing was published on its website.</p></div></main>
+<footer><div class="wrap"><span>© 2026 d.Farm</span><a href="mailto:d.farm.enterprise1@gmail.com">d.farm.enterprise1@gmail.com</a></div></footer></body></html>

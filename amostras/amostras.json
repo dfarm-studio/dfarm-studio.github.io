@@ -145,5 +145,26 @@
   "servico": "Landing page / Página de preços",
   "data": "2026-12-12",
   "publica": false
+ },
+ {
+  "slug": "ht-core-inc",
+  "titulo": "Ready-to-publish blog article — HT Core Inc",
+  "servico": "Content Marketing — Blog Article",
+  "data": "2026-12-12",
+  "publica": false
+ },
+ {
+  "slug": "global-growth-markets",
+  "titulo": "Diagnóstico + correção do botão \"Previous\" quebrado — ggmkts.com/latam-practice",
+  "servico": "QA técnico & correção de bugs de site",
+  "data": "2026-12-12",
+  "publica": false
+ },
+ {
+  "slug": "indeso-consulting",
+  "titulo": "Correção dos links quebrados Canadá/Panamá — Indeso Consulting",
+  "servico": "Auditoria técnica de site e correção de links",
+  "data": "2026-12-12",
+  "publica": false
  }
 ]
