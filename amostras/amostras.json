@@ -208,5 +208,12 @@
   "servico": "Atendimento e agendamento automático no WhatsApp",
   "data": "2026-12-12",
   "publica": false
+ },
+ {
+  "slug": "clinica-kakihara",
+  "titulo": "Agendamento pelo WhatsApp — Clínica Kakihara",
+  "servico": "Atendimento e agendamento automático no WhatsApp e no site",
+  "data": "2026-12-12",
+  "publica": false
  }
 ]
