@@ -222,5 +222,12 @@
   "servico": "Site novo ou redesign completo, publicado e funcionando",
   "data": "2026-12-13",
   "publica": false
+ },
+ {
+  "slug": "estrela-tours",
+  "titulo": "Nova página inicial com reservas online — Estrela Tours",
+  "servico": "Site novo ou redesign completo, publicado e funcionando",
+  "data": "2026-12-13",
+  "publica": false
  }
 ]
