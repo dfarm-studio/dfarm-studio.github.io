@@ -229,5 +229,12 @@
   "servico": "Site novo ou redesign completo, publicado e funcionando",
   "data": "2026-12-13",
   "publica": false
+ },
+ {
+  "slug": "foz-trip-turismo",
+  "titulo": "Orçamento automático de transfers pelo WhatsApp — Foz Trip",
+  "servico": "Atendimento e agendamento automático no WhatsApp e no site",
+  "data": "2026-12-13",
+  "publica": false
  }
 ]
