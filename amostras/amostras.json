@@ -236,5 +236,12 @@
   "servico": "Atendimento e agendamento automático no WhatsApp e no site",
   "data": "2026-12-13",
   "publica": false
+ },
+ {
+  "slug": "roma-disk-pizza",
+  "titulo": "Pedidos automáticos pelo WhatsApp — Roma Disk Pizza",
+  "servico": "Atendimento e agendamento automático no WhatsApp e no site",
+  "data": "2026-12-13",
+  "publica": false
  }
 ]
