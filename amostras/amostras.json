@@ -215,5 +215,12 @@
   "servico": "Atendimento e agendamento automático no WhatsApp e no site",
   "data": "2026-12-12",
   "publica": false
+ },
+ {
+  "slug": "pousada-nanai",
+  "titulo": "Nova página inicial com reservas pelo WhatsApp — Pousada Nanai",
+  "servico": "Site novo ou redesign completo, publicado e funcionando",
+  "data": "2026-12-13",
+  "publica": false
  }
 ]
