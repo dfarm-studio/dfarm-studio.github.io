@@ -327,5 +327,12 @@
   "servico": "Automação de processos",
   "data": "2026-12-14",
   "publica": false
+ },
+ {
+  "slug": "clinica-social-colibri",
+  "titulo": "Agendamento automático pelo WhatsApp — Clínica Social Colibri",
+  "servico": "Atendimento e agendamento automático no WhatsApp e no site",
+  "data": "2026-12-14",
+  "publica": false
  }
 ]
