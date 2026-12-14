@@ -243,5 +243,12 @@
   "servico": "Atendimento e agendamento automático no WhatsApp e no site",
   "data": "2026-12-13",
   "publica": false
+ },
+ {
+  "slug": "betim-olhos",
+  "titulo": "Recepção virtual 24 horas — Betim Olhos",
+  "servico": "Atendimento e agendamento automático no WhatsApp e no site",
+  "data": "2026-12-14",
+  "publica": false
  }
 ]
