@@ -306,5 +306,19 @@
   "servico": "Atendimento e agendamento automático no WhatsApp e no site",
   "data": "2026-12-14",
   "publica": false
+ },
+ {
+  "slug": "epo-commercials",
+  "titulo": "Online booking assistant — EPO Commercials",
+  "servico": "Atendimento e agendamento automático no WhatsApp e no site",
+  "data": "2026-12-14",
+  "publica": false
+ },
+ {
+  "slug": "tumble-n-fun",
+  "titulo": "First Communion booking assistant — Tumble N Fun",
+  "servico": "Automação de processos",
+  "data": "2026-12-14",
+  "publica": false
  }
 ]
