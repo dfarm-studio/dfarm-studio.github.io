@@ -320,5 +320,12 @@
   "servico": "Automação de processos",
   "data": "2026-12-14",
   "publica": false
+ },
+ {
+  "slug": "agencia-pnz",
+  "titulo": "Orçamentos automáticos sem depender do WhatsApp — Agência PNZ",
+  "servico": "Automação de processos",
+  "data": "2026-12-14",
+  "publica": false
  }
 ]
