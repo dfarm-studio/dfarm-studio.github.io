@@ -250,5 +250,26 @@
   "servico": "Atendimento e agendamento automático no WhatsApp e no site",
   "data": "2026-12-14",
   "publica": false
+ },
+ {
+  "slug": "tem-kits-comercial",
+  "titulo": "Catálogo digital com orçamento pelo WhatsApp — Tem Kits",
+  "servico": "Loja virtual ou catálogo online completo",
+  "data": "2026-12-14",
+  "publica": false
+ },
+ {
+  "slug": "tubinox",
+  "titulo": "Cotação automática pelo catálogo — Tubinox",
+  "servico": "Automação de processos",
+  "data": "2026-12-14",
+  "publica": false
+ },
+ {
+  "slug": "fas-suprimentos-industriais",
+  "titulo": "Cotação inteligente pelo WhatsApp — FAS Suprimentos Industriais",
+  "servico": "Atendimento e agendamento automático no WhatsApp e no site",
+  "data": "2026-12-14",
+  "publica": false
  }
 ]
