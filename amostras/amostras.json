@@ -271,5 +271,40 @@
   "servico": "Atendimento e agendamento automático no WhatsApp e no site",
   "data": "2026-12-14",
   "publica": false
+ },
+ {
+  "slug": "edecom-imobiliaria",
+  "titulo": "Cadastro digital de locação — Edecom Imobiliária",
+  "servico": "Automação de processos",
+  "data": "2026-12-14",
+  "publica": false
+ },
+ {
+  "slug": "porcini-trattoria",
+  "titulo": "Reservas inteligentes pelo WhatsApp — Porcini Trattoria",
+  "servico": "Atendimento e agendamento automático no WhatsApp e no site",
+  "data": "2026-12-14",
+  "publica": false
+ },
+ {
+  "slug": "barn-nork",
+  "titulo": "A smarter reservation assistant for Barn Nork",
+  "servico": "Atendimento e agendamento automático no WhatsApp e no site",
+  "data": "2026-12-14",
+  "publica": false
+ },
+ {
+  "slug": "mia-madre-trattoria",
+  "titulo": "An online reservation assistant for Mia Madre Trattoria",
+  "servico": "Atendimento e agendamento automático no WhatsApp e no site",
+  "data": "2026-12-14",
+  "publica": false
+ },
+ {
+  "slug": "the-peppermill-steakhouse",
+  "titulo": "An after-hours reservation assistant for The Peppermill",
+  "servico": "Atendimento e agendamento automático no WhatsApp e no site",
+  "data": "2026-12-14",
+  "publica": false
  }
 ]
