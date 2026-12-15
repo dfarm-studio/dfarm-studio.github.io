@@ -397,5 +397,26 @@
   "servico": "Atendimento e agendamento automático no WhatsApp e no site",
   "data": "2026-12-15",
   "publica": false
+ },
+ {
+  "slug": "automaq",
+  "titulo": "Catálogo online com orçamento por produto — AutomaQ",
+  "servico": "Loja virtual ou catálogo online completo",
+  "data": "2026-12-15",
+  "publica": false
+ },
+ {
+  "slug": "projinox",
+  "titulo": "Catálogos em PDF viram página com orçamento direto — Projinox",
+  "servico": "Loja virtual ou catálogo online completo",
+  "data": "2026-12-15",
+  "publica": false
+ },
+ {
+  "slug": "fundicao-confianca",
+  "titulo": "Catálogo online com orçamento por peça — Fundição Confiança",
+  "servico": "Loja virtual ou catálogo online completo",
+  "data": "2026-12-15",
+  "publica": false
  }
 ]
