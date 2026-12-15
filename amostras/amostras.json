@@ -348,5 +348,54 @@
   "servico": "Manutenção e monitoramento mensal do site",
   "data": "2026-12-15",
   "publica": false
+ },
+ {
+  "slug": "sorriso-e-vida-clinica-odontologica",
+  "titulo": "Atendimento automático 24h no WhatsApp — Sorriso & Vida",
+  "servico": "Atendimento e agendamento automático no WhatsApp e no site",
+  "data": "2026-12-15",
+  "publica": false
+ },
+ {
+  "slug": "cliniprev-mt",
+  "titulo": "Atendimento automático 24h no WhatsApp — Cliniprev MT",
+  "servico": "Atendimento e agendamento automático no WhatsApp e no site",
+  "data": "2026-12-15",
+  "publica": false
+ },
+ {
+  "slug": "studio-marilac",
+  "titulo": "Agendamento automático no WhatsApp — Studio Marilac",
+  "servico": "Atendimento e agendamento automático no WhatsApp e no site",
+  "data": "2026-12-15",
+  "publica": false
+ },
+ {
+  "slug": "orthofisio",
+  "titulo": "Atendimento automático 24h no WhatsApp — Orthofisio",
+  "servico": "Atendimento e agendamento automático no WhatsApp e no site",
+  "data": "2026-12-15",
+  "publica": false
+ },
+ {
+  "slug": "fisioluque",
+  "titulo": "Agendamento automático no WhatsApp — Fisioluque",
+  "servico": "Atendimento e agendamento automático no WhatsApp",
+  "data": "2026-12-15",
+  "publica": false
+ },
+ {
+  "slug": "instituto-claara-coelho",
+  "titulo": "Atendimento automático no WhatsApp 24h — Instituto Claara Coelho",
+  "servico": "Atendimento e agendamento automático no WhatsApp e no site",
+  "data": "2026-12-15",
+  "publica": false
+ },
+ {
+  "slug": "clinica-fortius",
+  "titulo": "Atendimento automático 24h no WhatsApp — Clínica Fortius",
+  "servico": "Atendimento e agendamento automático no WhatsApp e no site",
+  "data": "2026-12-15",
+  "publica": false
  }
 ]
