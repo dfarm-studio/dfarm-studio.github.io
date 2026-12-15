@@ -334,5 +334,19 @@
   "servico": "Atendimento e agendamento automático no WhatsApp e no site",
   "data": "2026-12-14",
   "publica": false
+ },
+ {
+  "slug": "mark360",
+  "titulo": "Diagnóstico: Mark360 perde contatos de marcas por falta de canal e link quebrado",
+  "servico": "Site novo ou redesign completo, publicado e funcionando",
+  "data": "2026-12-15",
+  "publica": false
+ },
+ {
+  "slug": "agencia-arx",
+  "titulo": "Diagnóstico: canal de contato quebrado — Agência ARX",
+  "servico": "Manutenção e monitoramento mensal do site",
+  "data": "2026-12-15",
+  "publica": false
  }
 ]
